@@ -1,1 +1,0 @@
-here will be description of blockchain platforms
