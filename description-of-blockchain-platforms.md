@@ -165,7 +165,7 @@ Hyperledger Fabric supports the use of one or more networks, each managing diffe
 ### Consensus mechanism:
 Consensus is ultimately achieved when the order and results of a block’s transactions have met the explicit policy criteria checks.
 
-###Useful links:
+### Useful links:
 Hyperledger Fabric’s githib page: https://github.com/hyperledger/fabric
 ________________________________________________________________________________________________________________
 # Hyperledger Iroha
