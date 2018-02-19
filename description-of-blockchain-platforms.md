@@ -1,6 +1,11 @@
 # BigchainDB
 BigchainDB is an open source system that “starts with a big data distributed database and then adds blockchain characteristics — decentralized control, immutability and the transfer of digital assets”.
-At a high level, one can communicate with a BigchainDB cluster (set of nodes) using the BigchainDB Client-Server HTTP API, or a wrapper for that API, such as the BigchainDB Python Driver. Each BigchainDB node runs BigchainDB Server and various other software.
+
+At a high level, one can communicate with a BigchainDB cluster (set of nodes) using the BigchainDB Client-Server HTTP API, or a wrapper for that API, such as the BigchainDB Python Driver. Each BigchainDB node runs BigchainDB Server and various other software. 
+
+BigchainDB is complementary to decentralized storage, processing and communication building blocks. It can be used side by side with higher-level decentralized computing platforms and applications, and protocols for identity, financial assets, intellectual property and sidechains. BigchainDB fills a gap in the decentralized stack. 
+
+BigchainDB is for developers and organizations looking for a queryable database with blockchain characteristics such as decentralization, immutability and the ability to treat anything stored in the database as an asset. Whether it’s atoms, bits or bytes of value, any real-world blockchain application needs performance. A perfect fit for BigchainDB.
 
 > BigchainDB seeks to attain performance of 1 million writes per second throughput, storing petabytes of data, and sub-second latency.
 
@@ -11,9 +16,10 @@ At a high level, one can communicate with a BigchainDB cluster (set of nodes) us
 * Supports public and private networks.
 * Has no native currency — any asset, token or currency can be issued.
 * Set permissions at transaction level.
-* It is open source.
+* It is open source. Open sourced to the community so that everyone can use it and build their own applications on top of it.
 
-> Consensus mechanism: Federation of nodes with voting permissions
+### Consensus mechanism:
+Federation of nodes with voting permissions
 
 ### Useful links:
 * BigchainDB official website: https://www.bigchaindb.com/
@@ -25,6 +31,10 @@ Chain Core is a blockchain platform for issuing and transferring financial asset
 Chain Core Developer Edition is free while the Chain Core Enterprise Edition is a commercial product.
 The creation, control and transfer of assets are decentralised among participants on Chain blockchain networks. The operation of the network is governed by a federation — a designated set of entities. The assets on Chain blockchain networks include currencies, securities, derivatives, gift cards, and loyalty points.
 
+Chain Core is software designed to operate and connect to highly scalable permissioned blockchain networks conforming to the Chain Protocol. Each network maintains a cryptographically-secured transaction log, known as a blockchain, which allows partipicants to define, issue, and transfer digital assets on a multi-asset shared ledger. Digital assets share a common, interoperable format and can represent any units of value that are guaranteed by a trusted issuer — such as currencies, bonds, securities, IOUs, or loyalty points. Each Chain Core holds a copy of the ledger and independently validates each update, or “block,” while a federation of block signers ensures global consistency of the ledger.
+
+Chain Core Developer Edition is a free, downloadable version of Chain Core that is open source and licensed under the AGPL. Individuals and organizations use Chain Core Developer Edition to learn, experiment, and build prototypes.
+
 ## Chain core key features include:
 * Native digital assets — currencies, securities etc.
 * Role-based permissions for operating, accessing, and participating in a network.
@@ -35,6 +45,10 @@ The creation, control and transfer of assets are decentralised among participant
 
 ### Consensus mechanism: Federated consensus
 
+Under the federated consensus protocol, blocks are considered accepted once they have been signed by a specified quorum of block signers. This is implemented using a consensus program that checks an “M-of-N multisignature” rule, where N is the number of block signers, and M is the number of signatures required for a block to be accepted.
+The program specifies the public keys of each of the N block signers. The signatures are passed in the arguments. The program checks the signatures against the prespecified public keys to confirm that they are valid signatures of the hash of the new block. New blocks may reuse the same consensus program or change it to a new one (as when members join and leave the federation) as long as a quorum of block signers approves the change.
+The values of these parameters, M and N, can be tweaked according to business requirements or the security parameters of the network. The safety and liveness implications of these choices are described below.
+
 ### Useful links:
 * Chain Core official website: https://chain.com
 * Chain Core whitepaper: https://chain.com/docs/protocol/papers/whitepaper
@@ -43,21 +57,48 @@ ________________________________________________________________________________
 
 Corda is an open-source distributed ledger platform with pluggable consensus  — “it supports multiple consensus providers employing different algorithms on the same network”.
 
+Corda is an open source blockchain project, designed for business from the start. Only Corda allows you to build interoperable blockchain networks that transact in strict privacy. Corda’s smart contract technology allows businesses to transact directly, with value.
+
 > Corda is probably the only distributed ledger platform with pluggable consensus.
 
 ## Corda’s key features include:
-* No global broadcasting of data across the network.
-* Pluggable consensus.
 * Querying with SQL, join to external databases, bulk imports.
+* Smart contracts that can be written in Java and other JVM languages
+* Flow framework to manage communication and negotiation between participants
+* Peer-to-peer network of nodes
+* "Notary" infrastructure to validate uniqueness and sequencing of transactions without global broadcast
+* Enables the development and deployment of distributed apps called CorDapps
+* Written in Kotlin, targeting the JVM
 
 ### Consensus mechanism: Pluggable consensus
+
+Corda does not use blockchain but instead makes use of pluggable notaries which are services that provide transaction ordering and timestamping. Notaries are composed of multiple mutually distrusting parties who use a standard consensus algorithm. A notary is responsible for validating transactions. Every state has an appointed notary.
+
+#### Consensus can be divided into two parts:
+* Consensus over state validity. Parties can reach certainty that a transaction is accepted by the contracts pointed to by the input and output states, and has all the required signatures. This is achieved by parties independently running the same contract code and validation logic.
+* Consensus over state uniqueness. Parties can reach certainty the output states created in a transaction are the unique successors to the input states consumed by that transaction.
+
+#### A network can have more than a single notary. Having multiples notaries add the following:
+* Custom behaviour. A network can have both validating and privacy preserving Notaries. Parties can make a choice based on their specific requirements.
+* Load balancing. Spreading the transaction load over multiple notaries will allow higher transaction throughput in the platform overall.
+* Low latency. Latency could be minimized by choosing a notary physically closer the transacting parties.
 
 ### Useful links:
 * Corda official website: https://www.corda.net
 * Corda whitepaper: https://docs.corda.net/_static/corda-technical-whitepaper.pdf
+* https://www.altoros.com/blog/r3-cev-unveils-distributed-ledger-with-pluggable-consensus/
 ________________________________________________________________________________________________________________
 # Credits
-Credits is a development framework for building permissioned distributed ledgers.
+
+CREDITS is a platfor with internal crypto currency CREDITS (CS). A new unique technical implementation of block, smart contracts and data exchange protocol.
+
+CREDITS is an open block platform with standalone smart contracts and internal crypto currency. The platform is designed to create services for the block system using self-executing smart contracts and public data registry.
+
+The platform can handle more than 1,000,000 transactions per second, performing an operation with a speed of 0.01 seconds, with minimal commissions. The CREDITS platform is the first completely autonomous system, complete in Turing, capable of creating services using cycles, schedules, a new extended API and other capabilities. The unique concept of implementing smart contracts radically differentiates CREDITS from other projects.
+
+On the platform, you can create completely autonomous and independent applications, in particular, and finteh-services that work within the same platform, without the participation of other external systems.
+
+With CREDITS can be implemented any financial and credit services that work autonomously on the block: trading, medicine, identification, stock exchanges, Internet of things and many others. CREDITS will become the basis of the progressive digital economy.
 
 ### Consensus mechanism:
 Credits uses a variant of Proof of Stake (a leaderless two-phase commit algorithm with variable voting power).
@@ -116,7 +157,11 @@ Eris’ official website: https://monax.io/platform/db/
 ________________________________________________________________________________________________________________
 # Ethereum
 
-Ethereum is a decentralized platform that runs smart contracts on a custom built blockchain.
+Ethereum is a decentralized platform that runs smart contracts: applications that run exactly as programmed without any possibility of downtime, censorship, fraud or third-party interference.
+
+These apps run on a custom built blockchain, an enormously powerful shared global infrastructure that can move value around and represent the ownership of property.
+
+This enables developers to create markets, store registries of debts or promises, move funds in accordance with instructions given long in the past (like a will or a futures contract) and many other things that have not been invented yet, all without a middleman or counterparty risk.
 
 ## Ethereum’s key features include:
 * Ethereum Wallet — which facilitates holding crypto-assets as well as writing, deploying and using smart contracts.
